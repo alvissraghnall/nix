@@ -1,7 +1,11 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
-  imports = [ ./fish.nix ];
+  imports = [ 
+    ./fish.nix
+    ./nixvim.nix
+    inputs.nixvim.homeModules.nixvim
+  ];
 
   home.stateVersion = "26.11";  # match install; don't bump later
 
@@ -10,13 +14,25 @@
     settings.user = { name = "Alviss Raghnall"; email = "isiomastewart@gmail.com"; };
   };
 
-  programs.neovim = { enable = true; defaultEditor = true; };
   programs.fzf.enable = true;            
   programs.direnv = {                    
     enable = true;
     nix-direnv.enable = true;
   };
 
+  programs.nixvim = {
+    enable = true;
+    defaultEditor = true;
+    vimAlias = true;
+
+    opts = {
+      number = true;
+      relativenumber = true;
+      shiftwidth = 2;
+      expandtab = true;
+    };
+  };
+ 
   home.packages = with pkgs; [
     ripgrep fd jq gh
     rustup go
