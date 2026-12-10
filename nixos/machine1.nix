@@ -8,14 +8,14 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      <home-manager/nixos> 
+      # <home-manager/nixos> 
     ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "lou"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -59,7 +59,13 @@
     layout = "us";
     variant = "";
   };
+  
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
 
+    users.alviss = import ./home.nix;
+  };
   
   hardware.graphics = {
     enable = true;
@@ -89,11 +95,6 @@
     isNormalUser = true;
     description = "Alviss";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-    #  thunderbird
-       pkgs.neovim
-    ];
-    
     shell = pkgs.fish;
   };
 
@@ -106,106 +107,59 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
- 
-     google-chrome
-     ghostty
-     pkgs.libreoffice
-    jdk25         
-    cargo         
-    rustc         
-    go         
-
-    gcc            # GNU C/C++ compiler
-    gnumake       
-    cmake        
-    pkg-config     # Helper tool for compiling libraries
-    binutils       # Linker, assembler, and binary utilities
-
-    git
-    curl
-    wget
-    unzip
-    ripgrep       
-    jq        
-
-    psmisc
-    pkgs.qbittorrent
-    pkgs.gh
-    pkgs.gnupg
-    pkgs.xclip
-  gnome-tweaks              
-  gnomeExtensions.dash-to-dock  
-  gnomeExtensions.appindicator
-  gnomeExtensions.blur-my-shell
-
-
-    
-    fuse-overlayfs
-    wineWowPackages.staging
-    vulkan-tools
-
-    # Audio
-    alsa-plugins
-    libpulseaudio
-
-
-    gst_all_1.gstreamer
-    gst_all_1.gst-plugins-base
-    gst_all_1.gst-plugins-good
-    gst_all_1.gst-plugins-bad
-    gst_all_1.gst-plugins-ugly
-    gst_all_1.gst-libav
-
-    # Optional gaming features
-    bubblewrap
-    gamescope
-
-    # Controller support
-    # sc-controller
+    vim git curl wget unzip psmisc   # rescue tools; root needs these too
+    google-chrome ghostty libreoffice qbittorrent
+    gnome-tweaks gnomeExtensions.dash-to-dock
+    gnomeExtensions.appindicator gnomeExtensions.blur-my-shell
+    wineWowPackages.staging vulkan-tools fuse-overlayfs
+    gamescope bubblewrap xclip
+    alsa-plugins libpulseaudio
+    gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly gst_all_1.gst-libav
   ];
-
-  # Some programs need SUID wrappers, can be configured further or are
+  # some programs need suid wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
   # programs.gnupg.agent = {
   #   enable = true;
-  #   enableSSHSupport = true;
+  #   enablesshsupport = true;
   # };
 
-  # List services that you want to enable:
+  # list services that you want to enable:
 
-  # Enable the OpenSSH daemon.
+  # enable the openssh daemon.
   # services.openssh.enable = true;
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
+  # open ports in the firewall.
+  # networking.firewall.allowedtcpports = [ ... ];
+  # networking.firewall.allowedudpports = [ ... ];
+  # or disable the firewall altogether.
   # networking.firewall.enable = false;
 
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
+  # copy the nixos configuration file and link it from the resulting system
+  # (/run/current-system/configuration.nix). this is useful in case you
   # accidentally delete configuration.nix.
-  # system.copySystemConfiguration = true;
+  # system.copysystemconfiguration = true;
 
-  # This option defines the first version of NixOS you have installed on this particular machine,
-  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
+  # this option defines the first version of nixos you have installed on this particular machine,
+  # and is used to maintain compatibility with application data (e.g. databases) created on older nixos versions.
   #
-  # Most users should NEVER change this value after the initial install, for any reason,
-  # even if you've upgraded your system to a new NixOS release.
+  # most users should never change this value after the initial install, for any reason,
+  # even if you've upgraded your system to a new nixos release.
   #
-  # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
-  # so changing it will NOT upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
+  # this value does not affect the nixpkgs version your packages and os are pulled from,
+  # so changing it will not upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
   # to actually do that.
   #
-  # This value being lower than the current NixOS release does NOT mean your system is
+  # this value being lower than the current nixos release does not mean your system is
   # out of date, out of support, or vulnerable.
   #
-  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
+  # do not change this value unless you have manually inspected all the changes it would make to your configuration,
   # and migrated your data accordingly.
   #
-  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.11"; # Did you read the comment?
+  # for more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateversion .
+  system.stateversion = "26.11"; # did you read the comment?
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
 }
