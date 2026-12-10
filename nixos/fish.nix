@@ -5,6 +5,13 @@
   programs.fish = {
     enable = true;
 
+    shellAliases = {
+	# NixOS
+	rebuild = "sudo nixos-rebuild switch --flake ~/config#nixos";
+	rebuild-test = "sudo nixos-rebuild test --flake ~/config#nixos";
+	update = "nix flake update --flake ~/config";
+    };
+
     shellAbbrs = {
       # Git
       g = "git";

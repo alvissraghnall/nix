@@ -63,6 +63,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
+    backupFileExtension = "backup";
 
     users.alviss = import ./home.nix;
   };
@@ -158,7 +159,7 @@
   # and migrated your data accordingly.
   #
   # for more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateversion .
-  system.stateversion = "26.11"; # did you read the comment?
+  system.stateVersion = "26.11"; # did you read the comment?
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
