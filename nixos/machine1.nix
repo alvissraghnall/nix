@@ -117,6 +117,7 @@
     alsa-plugins libpulseaudio
     gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
     gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly gst_all_1.gst-libav
+    zed-editor 
   ];
   # some programs need suid wrappers, can be configured further or are
   # started in user sessions.
