@@ -15,7 +15,7 @@
   };
 
   outputs = { self, nixpkgs, home-manager, nixvim, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.lou = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
